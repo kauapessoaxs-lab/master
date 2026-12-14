@@ -1,0 +1,660 @@
+/* 1. Cores e variáveis globais do tema */
+
+:root {
+    --turq:#12c4c2;
+    --deep:#087f83;
+    --pink:#ff1688;
+    --ink:#17383c;
+    --muted:#647d80;
+    --pale:#e9fbfa;
+    --white:#fff
+}
+
+/* 2. Configurações gerais da página */
+
+* {
+    box-sizing:border-box
+}
+
+html {
+    scroll-behavior:smooth
+}
+
+body {
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    color:var(--ink);
+    background:#fff
+}
+
+/* 3. Cabeçalho, logotipo e menu de navegação */
+
+header {
+    height:86px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 clamp(18px,6vw,90px);
+    background:#fff;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 3px 18px #153f4112
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    text-decoration:none
+}
+
+.brand-logo {
+    display:block;
+    width:220px;
+    height:76px;
+    object-fit:contain;
+    object-position:left center
+}
+
+nav {
+    display:flex;
+    gap:27px;
+    align-items:center
+}
+
+nav a {
+    font-size:.92rem;
+    text-decoration:none;
+    color:var(--ink);
+    font-weight:700
+}
+
+nav a:hover {
+    color:var(--pink)
+}
+
+.nav-cta,.btn {
+    background:var(--pink);
+    color:#fff!important;
+    padding:12px 19px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:800;
+    display:inline-block;
+    box-shadow:0 4px 0 #c20b68;
+    transition:.2s
+}
+
+.nav-cta:hover,.btn:hover {
+    transform:translateY(-2px)
+}
+
+/* 4. Banner principal de apresentação */
+
+.hero {
+    background:linear-gradient(115deg,#d9fbf9 0%,#eaffff 48%,#ffe4f2 100%);
+    padding:75px clamp(22px,8vw,120px) 68px;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:35px;
+    align-items:center;
+    overflow:hidden
+}
+
+.kicker {
+    font-size:.76rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--deep);
+    font-weight:900
+}
+
+.hero h1 {
+    font-size:clamp(2.7rem,5.6vw,5rem);
+    line-height:.99;
+    letter-spacing:-2px;
+    margin:17px 0;
+    color:var(--ink)
+}
+
+.hero h1 span {
+    color:var(--pink)
+}
+
+.hero p {
+    font-size:1.08rem;
+    line-height:1.7;
+    color:#557276;
+    max-width:570px;
+    margin:0 0 28px
+}
+
+.hero-art {
+    position:relative;
+    min-height:340px;
+    display:grid;
+    place-items:center
+}
+
+.hero-art img {
+    width:min(100%,480px);
+    height:330px;
+    object-fit:cover;
+    border-radius:30px;
+    box-shadow:18px 18px 0 var(--turq);
+    transform:rotate(2deg)
+}
+
+.sticker {
+    position:absolute;
+    right:0;
+    bottom:0;
+    background:var(--pink);
+    color:#fff;
+    border-radius:50%;
+    width:112px;
+    height:112px;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    font-weight:900;
+    transform:rotate(10deg);
+    box-shadow:0 8px 20px #b80d6433
+}
+
+/* 5. Espaçamento e títulos das seções */
+
+section {
+    padding:75px clamp(20px,7vw,100px)
+}
+
+.section-head {
+    text-align:center;
+    max-width:650px;
+    margin:0 auto 38px
+}
+
+.section-head .kicker {
+    color:var(--pink)
+}
+
+h2 {
+    font-size:clamp(2rem,4vw,3rem);
+    letter-spacing:-1px;
+    margin:10px 0 12px
+}
+
+.section-head p {
+    color:var(--muted);
+    line-height:1.65;
+    margin:0
+}
+
+.categories {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:1120px;
+    margin:auto
+}
+
+.category {
+    border:1px solid #e6eeee;
+    border-radius:20px;
+    overflow:hidden;
+    background:#fff;
+    transition:.25s
+}
+
+.category:hover {
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px #15484a18
+}
+
+.category img {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    display:block;
+    background:var(--pale)
+}
+
+.category-content {
+    padding:20px
+}
+
+.category h3 {
+    margin:0 0 8px;
+    font-size:1.15rem
+}
+
+.category p {
+    margin:0;
+    color:var(--muted);
+    font-size:.92rem;
+    line-height:1.5
+}
+
+/* 6. Cartões de serviços oferecidos */
+
+.services {
+    background:#f0fcfb
+}
+
+.service-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    max-width:1050px;
+    margin:auto
+}
+
+.service {
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    border:1px solid #dff2f0
+}
+
+.service-icon {
+    width:54px;
+    height:54px;
+    border-radius:16px;
+    background:#dcf9f6;
+    display:grid;
+    place-items:center;
+    font-size:27px;
+    margin-bottom:16px
+}
+
+.service h3 {
+    margin:0 0 8px
+}
+
+.service p {
+    margin:0;
+    color:var(--muted);
+    line-height:1.55;
+    font-size:.92rem
+}
+
+/* 7. Seção sobre a Papelaria Master */
+
+.about {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:50px;
+    max-width:1100px;
+    margin:auto
+}
+
+.about-visual {
+    background:linear-gradient(145deg,var(--turq),#a6efeb);
+    border-radius:28px;
+    padding:22px;
+    position:relative
+}
+
+.about-visual img {
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:18px;
+    display:block
+}
+
+.about-copy p {
+    color:var(--muted);
+    line-height:1.75
+}
+
+.about-points {
+    display:grid;
+    gap:12px;
+    margin-top:22px
+}
+
+.point {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    font-weight:700
+}
+
+.check {
+    width:27px;
+    height:27px;
+    display:grid;
+    place-items:center;
+    background:#ffe4f2;
+    color:var(--pink);
+    border-radius:50%;
+    flex:0 0 27px
+}
+
+/* 8. Área de contato e informações da loja */
+
+.contact {
+    background:var(--ink);
+    color:#fff
+}
+
+.contact-inner {
+    max-width:1050px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:center
+}
+
+.contact h2 {
+    font-size:clamp(2rem,4vw,3.2rem)
+}
+
+.contact p {
+    color:#d0e2e2;
+    line-height:1.7
+}
+
+.contact .kicker {
+    color:#7be5df
+}
+
+.contact-card {
+    background:#fff;
+    color:var(--ink);
+    border-radius:22px;
+    padding:26px
+}
+
+.contact-row {
+    display:flex;
+    gap:13px;
+    margin:16px 0;
+    align-items:flex-start
+}
+
+.contact-row .ico {
+    font-size:22px
+}
+
+.contact-row small {
+    display:block;
+    color:var(--muted);
+    margin-top:4px;
+    line-height:1.4
+}
+
+.contact-card a {
+    color:var(--deep);
+    font-weight:800;
+    text-decoration:none
+}
+
+/* 9. Rodapé do site */
+
+footer {
+    padding:25px 20px;
+    text-align:center;
+    background:#102c30;
+    color:#b7cece;
+    font-size:.86rem
+}
+
+footer b {
+    color:#ff8fc5
+}
+
+/* 11. Ajustes para tablets e celulares */
+
+@media(max-width:760px) {
+    header {
+    height:auto;
+    min-height:68px;
+    padding:10px 17px;
+    flex-wrap:wrap;
+    gap:10px
+}
+
+.brand-logo {
+    width:175px;
+    height:60px
+}
+
+nav {
+    width:100%;
+    justify-content:space-between;
+    gap:8px
+}
+
+nav a {
+    font-size:.78rem
+}
+
+.nav-cta {
+    padding:9px 12px
+}
+
+.hero {
+    grid-template-columns:1fr;
+    padding-top:52px
+}
+
+.hero-art {
+    min-height:260px
+}
+
+.hero-art img {
+    height:250px
+}
+
+.categories {
+    grid-template-columns:1fr 1fr
+}
+
+.service-grid {
+    grid-template-columns:1fr
+}
+
+.about,.contact-inner {
+    grid-template-columns:1fr
+}
+
+.about-visual img {
+    height:250px
+}
+
+section {
+    padding-top:55px;
+    padding-bottom:55px
+}
+
+}
+
+@media(max-width:480px) {
+    .categories {
+    grid-template-columns:1fr
+}
+
+.category img {
+    height:200px
+}
+
+.hero h1 {
+    letter-spacing:-1px
+}
+
+.sticker {
+    width:88px;
+    height:88px;
+    font-size:.8rem
+}
+
+}
+
+/* 10. Catálogo, busca, filtros e cartões de produtos */
+
+.catalog {
+    background:#f8fdfd
+}
+
+.catalog-tools {
+    display:flex;
+    gap:12px;
+    max-width:760px;
+    margin:0 auto 28px
+}
+
+.catalog-tools input,.catalog-tools select {
+    border:1px solid #cce9e7;
+    border-radius:12px;
+    padding:13px 15px;
+    font-size:1rem;
+    background:#fff;
+    color:var(--ink);
+    min-width:0
+}
+
+.catalog-tools input {
+    flex:1
+}
+
+.catalog-tools select {
+    width:220px
+}
+
+.product-grid {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:18px;
+    max-width:1200px;
+    margin:auto
+}
+
+.product-card {
+    border:1px solid #e2eeee;
+    border-radius:15px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 5px 16px #123b3c0a;
+    transition:.2s
+}
+
+.product-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 25px #123b3c16
+}
+
+.product-card img {
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    background:linear-gradient(180deg,#f8ffff 0%,#ffffff 100%);
+    display:block;
+    padding:10px;
+    image-rendering:auto;
+    filter:contrast(1.02)
+}
+
+.product-info {
+    padding:12px
+}
+
+.product-category {
+    font-size:.7rem;
+    color:var(--deep);
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px
+}
+
+.product-info h3 {
+    font-size:.91rem;
+    line-height:1.3;
+    min-height:38px;
+    margin:6px 0;
+    color:var(--ink)
+}
+
+.product-info strong {
+    color:var(--pink);
+    font-size:1rem
+}
+
+.catalog-note {
+    text-align:center;
+    color:var(--muted);
+    font-size:.85rem;
+    margin-top:24px
+}
+
+@media(max-width:900px) {
+    .product-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))
+}
+
+}
+
+@media(max-width:560px) {
+    .catalog-tools {
+    flex-direction:column
+}
+
+.catalog-tools select {
+    width:100%
+}
+
+.product-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px
+}
+
+.product-card img {
+    height:135px
+}
+
+.product-info {
+    padding:10px
+}
+
+.product-info h3 {
+    font-size:.82rem
+}
+
+}
+
+/* Apresentação aprimorada da vitrine */
+
+.products-intro {
+    margin-bottom:24px
+}
+
+.product-card img {
+    transition:transform .25s ease
+}
+
+.product-card:hover img {
+    transform:scale(1.035)
+}
+
+
+/* 10. Aba Compras e formulário de agendamento */
+.shopping { padding:76px clamp(22px,8vw,120px); background:linear-gradient(120deg,#e5fbfa 0%,#fff 55%,#ffe8f3 100%); }
+.shopping-inner { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1fr minmax(300px,460px); gap:48px; align-items:center; }
+.shopping-copy h2 { font-size:clamp(2rem,4vw,3.2rem); line-height:1.08; margin:14px 0; }
+.shopping-copy h2 span { color:var(--pink); }
+.shopping-copy p { color:var(--muted); line-height:1.7; max-width:590px; }
+.shopping-actions { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:24px; }
+.shopping-whatsapp { display:inline-block; padding:12px 19px; border-radius:30px; background:var(--deep); color:#fff; font-weight:800; text-decoration:none; }
+.shopping-small { font-size:.85rem; }
+.booking-card { background:#fff; padding:28px; border-radius:20px; box-shadow:0 12px 40px #153f4115; display:flex; flex-direction:column; gap:9px; }
+.booking-card h3 { margin:0 0 10px; font-size:1.35rem; }
+.booking-card label { margin-top:7px; font-size:.9rem; font-weight:800; }
+.booking-card input,.booking-card textarea { width:100%; border:1px solid #cce6e5; border-radius:10px; padding:12px; color:var(--ink); font:inherit; background:#fbffff; }
+.booking-card input:focus,.booking-card textarea:focus { outline:2px solid var(--turq); border-color:var(--turq); }
+.booking-submit { border:0; border-radius:30px; margin-top:12px; padding:14px 18px; background:var(--pink); color:#fff; font:inherit; font-weight:800; cursor:pointer; }
+.booking-submit:hover { filter:brightness(.95); }
+.booking-feedback { color:var(--muted); font-size:.8rem; line-height:1.5; margin:2px 0 0; }
+@media(max-width:760px) { .shopping-inner { grid-template-columns:1fr; gap:28px; } .shopping { padding-top:54px; padding-bottom:54px; } .booking-card { padding:22px; } }
